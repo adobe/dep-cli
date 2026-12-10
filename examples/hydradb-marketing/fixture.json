@@ -1,0 +1,68 @@
+{
+  "synthetic": true,
+  "scope": "telecom-demo",
+  "seed": "Schema:customer",
+  "records": [
+    {
+      "kind": "Schema",
+      "key": "customer"
+    },
+    {
+      "kind": "Dataset",
+      "key": "accounts"
+    },
+    {
+      "kind": "Dataflow",
+      "key": "load"
+    },
+    {
+      "kind": "Journey",
+      "key": "upgrade"
+    },
+    {
+      "kind": "Customer",
+      "key": "c1"
+    },
+    {
+      "kind": "Account",
+      "key": "a1"
+    },
+    {
+      "kind": "Product",
+      "key": "broadband"
+    }
+  ],
+  "links": [
+    {
+      "to": "Schema:customer",
+      "type": "USES_SCHEMA",
+      "from": "Dataset:accounts"
+    },
+    {
+      "to": "Dataset:accounts",
+      "type": "READS_FROM",
+      "from": "Dataflow:load"
+    },
+    {
+      "to": "Dataflow:load",
+      "type": "REFERENCES",
+      "from": "Journey:upgrade"
+    },
+    {
+      "to": "Account:a1",
+      "type": "BELONGS_TO",
+      "from": "Customer:c1"
+    },
+    {
+      "to": "Product:broadband",
+      "type": "PURCHASED",
+      "from": "Account:a1"
+    }
+  ],
+  "expectedField": "downstream",
+  "expected": [
+    "Dataset:accounts",
+    "Dataflow:load",
+    "Journey:upgrade"
+  ]
+}
